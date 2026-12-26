@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#10112a">
+ <title>Game Hub · Tic Tac Toe &amp; Chess</title>
+ <link rel="icon" href="logo.svg">
+ <link rel="preload" href="fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true">
+ <symbol id="games-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+ <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></symbol>
+ <symbol id="music-icon" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></symbol>
+ <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2q0-5 7-5t7 5v2m0-16a3.5 3.5 0 0 1 0 7m2 3q4 1 4 6"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 12h18M12 2.5q-9 9.5 0 19 9-9.5 0-19"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01" stroke-width="3"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+<div id="winter" aria-hidden="true"><div id="forest"></div><div class="lights"></div><div class="lights right"></div><canvas></canvas></div>
+<header>
+ <a class="brand" href="#games"><img src="logo.svg" alt="">Game<span>Hub</span></a>
+ <nav aria-label="Main"><a href="#games" aria-current="page"><svg><use href="#games-icon"/></svg>Games</a><a href="#leaderboards"><svg><use href="#cup"/></svg>Leaderboards</a></nav>
+ <button id="music" aria-pressed="false"><svg><use href="#music-icon"/></svg><span>Music off</span><i></i></button>
+</header>
+<main>
+ <div class="title"><i></i><h1>Choose your game</h1><i></i></div>
+ <div id="games">
+  <div class="cards">
+   <article class="card xo">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="info">
+     <h2>Tic Tac Toe</h2>
+     <p><svg><use href="#people"/></svg>2 players <b>•</b> Same device</p>
+     <a class="trophy" href="#leaderboards/tic-tac-toe" aria-label="Tic Tac Toe leaderboard" title="Tic Tac Toe leaderboard"><svg><use href="#cup"/></svg></a>
+     <a class="launch" href="https://anik23-stack.github.io/tic-tac-toe/" aria-label="Play Tic Tac Toe"><svg><use href="#play"/></svg>Play now</a>
+    </div>
+   </article>
+   <article class="card chess">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="info">
+     <h2>Chess</h2>
+     <p><svg><use href="#globe"/></svg>2 players <b>•</b> Local &amp; online</p>
+     <a class="trophy" href="#leaderboards/chess" aria-label="Chess leaderboard" title="Chess leaderboard"><svg><use href="#cup"/></svg></a>
+     <a class="launch" href="https://anik23-stack.github.io/chess/" aria-label="Play Chess"><svg><use href="#play"/></svg>Play now</a>
+    </div>
+   </article>
+  </div>
+  <div class="extras">
+   <button id="random"><svg><use href="#dice"/></svg>Surprise me</button>
+   <button id="join"><svg><use href="#people"/></svg>Join a chess room</button>
+  </div>
+ </div>
+ <section id="leaderboards" hidden>
+  <div class="cards"></div>
+  <div class="extras"><a href="#games"><svg><use href="#games-icon"/></svg>Back to games</a></div>
+ </section>
+</main>
+<dialog aria-labelledby="join-title">
+ <button class="close" aria-label="Close">×</button>
+ <h2 id="join-title">Join a chess room</h2>
+ <form>
+  <label for="room-code">Enter the six-character code from your friend.</label>
+  <input id="room-code" maxlength="12" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="ABC234" required>
+  <button class="launch" type="submit">Continue to Chess</button>
+ </form>
+</dialog>
+<div id="transition" aria-hidden="true" hidden><img src="logo.svg" alt=""><strong></strong></div>
+<audio loop preload="none" src="holiday.mp3"></audio>
+<script src="art.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
