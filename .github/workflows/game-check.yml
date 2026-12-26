@@ -1,0 +1,30 @@
+name: Game Hub Health Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+
+permissions: {}
+
+jobs:
+  check-games:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check Game Hub
+        run: |
+          curl -fsSL --retry 3 --max-time 30 \
+          -o /dev/null https://anik23-stack.github.io/game-hub/
+
+      - name: Check Chess
+        run: |
+          curl -fsSL --retry 3 --max-time 30 \
+          -o /dev/null https://anik23-stack.github.io/chess/
+
+      - name: Check Tic Tac Toe
+        run: |
+          curl -fsSL --retry 3 --max-time 30 \
+          -o /dev/null https://anik23-stack.github.io/tic-tac-toe/
