@@ -4,12 +4,12 @@
 
 Double-click index.html to use the local version. The three folders Game Hub, Chess and Tic Tac Toe should sit side by side. Local game pages include a return button on both the welcome screen and game board.
 
-The hosted version opens the GitHub Pages games directly. Both games have return buttons on their welcome screen and board. Public scores and online Chess rooms use the existing services. Only the games record wins.
+The hosted version opens the GitHub Pages games directly. Both games have return buttons on their welcome screen and board. Public scores and online rooms use the existing services. Only the games record wins.
 
 ## Controls
 
 - Select a game or try Surprise me.
-- For online Chess, select Chess, then Create room. A second player can select Join a chess room and enter the six-character code, or join from the public Chess site.
+- For online play, open either game and choose Create room. Share the six-character code, invite link or QR code. A second player can use the matching room shortcut on the hub.
 - Select either trophy to see live standings. The hub refreshes both lists every 15 seconds while they're visible.
 - Turn on Music to play the holiday track. The hub pauses its audio during games. Each game has its own sound setting.
 

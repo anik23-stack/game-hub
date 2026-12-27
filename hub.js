@@ -67,7 +67,19 @@ $('#random').onclick=()=>{
  launch(card,card.querySelector('.launch').href,true)
 }
 const dialog=$('dialog'),input=$('#room-code')
-$('#join').onclick=()=>{dialog.showModal();input.focus()}
+let roomCard
+function openRoomDialog(card){
+ roomCard=card
+ const game=card.querySelector('h2').textContent
+ $('#join-title').textContent='Join a '+game+' room'
+ dialog.querySelector('.launch').textContent='Continue to '+game
+ input.value=''
+ input.setCustomValidity('')
+ dialog.showModal()
+ input.focus()
+}
+$('#join').onclick=()=>openRoomDialog($('.chess'))
+$('#join-xo').onclick=()=>openRoomDialog($('.xo'))
 $('.close').onclick=()=>dialog.close()
 input.oninput=()=>input.setCustomValidity('')
 $('form').onsubmit=e=>{
@@ -79,7 +91,7 @@ $('form').onsubmit=e=>{
   return
  }
  dialog.close()
- launch($('.chess'),$('.chess .launch').href+'?join='+code)
+ launch(roomCard,roomCard.querySelector('.launch').href+'?join='+code)
 }
 // Each game owns its public results. This view only reads those results.
 for(const game of records){

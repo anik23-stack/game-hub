@@ -74,6 +74,7 @@ dialog .launch:after{display:none}
 .extras{margin:clamp(24px,4vh,44px) auto 0;gap:14px}
 .extras>*{color:#e0dfef;backdrop-filter:blur(10px)}
 .extras svg{color:var(--gold)}
+.extras #join-xo svg{color:#ff9d9b}
 .extras #join svg{color:var(--mint)}
 #random:hover svg{transform:rotate(180deg)}
 #random svg{transition:transform .55s}
