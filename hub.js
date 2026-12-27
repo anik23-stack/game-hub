@@ -80,18 +80,21 @@ function openRoomDialog(card){
 }
 $('#join').onclick=()=>openRoomDialog($('.chess'))
 $('#join-xo').onclick=()=>openRoomDialog($('.xo'))
+$('#join-heist').onclick=()=>openRoomDialog($('.heist'))
 $('.close').onclick=()=>dialog.close()
 input.oninput=()=>input.setCustomValidity('')
 $('form').onsubmit=e=>{
  e.preventDefault()
  const code=input.value.trim().toUpperCase().replace(/[ -]/g,'')
- if(!/^[A-Z2-9]{6}$/.test(code)){
-  input.setCustomValidity('Use six letters or digits from 2 to 9.')
+ const heist=roomCard.classList.contains('heist')
+ const validCode=heist?/^[A-HJ-NP-Z2-9]{6}$/:/^[A-Z2-9]{6}$/
+ if(!validCode.test(code)){
+  input.setCustomValidity(heist?'Use six letters or digits from 2 to 9, excluding I and O.':'Use six letters or digits from 2 to 9.')
   input.reportValidity()
   return
  }
  dialog.close()
- launch(roomCard,roomCard.querySelector('.launch').href+'?join='+code)
+ launch(roomCard,roomCard.querySelector('.launch').href+(heist?'?room=':'?join=')+code)
 }
 // Each game owns its public results. This view only reads those results.
 for(const game of records){

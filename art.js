@@ -92,7 +92,27 @@
   <path stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" d="M-44 51L-35 39M-23 109Q14 89 10 66"/>
   ${foot(0,151,1,'ivory')}
  </g></g>`
- for(const [id,art] of [['xo',xo],['chess',chess]]){
+ const heist=`<defs>
+   ${paint('brass',['fff3bc','c78328','fff5cc','e4a343'],true)}
+   <radialGradient id="clockLight"><stop stop-color="#ffdf89" stop-opacity=".8"/><stop offset="1" stop-color="#ffac5b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="520" height="275" fill="#142340" opacity=".55"/>
+  <circle cx="260" cy="133" r="155" fill="url(#clockLight)"/>
+  <g class="pieces">
+   <circle cx="260" cy="27" r="17" fill="none" stroke="url(#brass)" stroke-width="7"/>
+   <rect x="249" y="39" width="22" height="19" rx="4" fill="url(#brass)"/>
+   <circle cx="260" cy="141" r="94" fill="#0d203d" stroke="url(#brass)" stroke-width="10"/>
+   <circle cx="260" cy="141" r="81" fill="none" stroke="#ffdb90" stroke-width="3" stroke-dasharray="2.3 6.18"/>
+   ${draw(12,i=>`<path transform="rotate(${i*30} 260 141)" d="M260 66v11" stroke="#ffdc8a" stroke-width="5"/>`)}
+   <circle cx="260" cy="141" r="52" fill="#192c43" stroke="#d59b4e" stroke-width="2"/>
+   <path d="M209 64l12 29-9 8 25 18M314 216l-12-26 8-7-24-17" stroke="#ffdb89" stroke-width="3" fill="none"/>
+   <path d="M260 141l-42-30m42 30 40-51" stroke="url(#brass)" stroke-width="7" stroke-linecap="round"/>
+   <path class="clock-hand" d="M260 151V70" stroke="#81f4d9" stroke-width="2.5"/>
+   <circle cx="260" cy="141" r="14" fill="#102841" stroke="#ffdb8a" stroke-width="2"/>
+   <path d="M256 141a6 6 0 1 1 8 0l3 8h-14z" fill="#81f4d9"/>
+   <g transform="translate(330 70)"><path class="twinkle" d="${spark}" fill="#fff5c5"/></g>
+  </g>`
+ for(const [id,art] of [['xo',xo],['chess',chess],['heist',heist]]){
   document.querySelector('.'+id+' .scene').innerHTML=`<svg viewBox="0 0 520 275">${sky(id,id==='xo')}${art}</svg>`
  }
  document.querySelector('#forest').innerHTML=`<svg viewBox="0 0 1440 400" preserveAspectRatio="none">${trees(1440,410,3.1,'#202042',39)}${trees(1440,422,2.5,'#11152f',52)}${trees(1440,450,1.9,'#0a0e25',33)}</svg>`
