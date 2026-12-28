@@ -37,6 +37,7 @@ window.addEventListener('pagehide',()=>audio.pause())
 function launch(card,url,random=false){
  if(busy)return
  busy=true
+ overlay.querySelector('img').src=card.classList.contains('train')?'art/aurora.svg':'logo.svg'
  overlay.querySelector('strong').textContent=card.querySelector('h2').textContent
  if(motion.matches){location.assign(url);return}
  if(random)card.classList.add('chosen')
@@ -71,7 +72,7 @@ let roomCard
 function openRoomDialog(card){
  roomCard=card
  const game=card.querySelector('h2').textContent
- $('#join-title').textContent='Join a '+game+' room'
+ $('#join-title').textContent=card.classList.contains('train')?'Join a train room':'Join a '+game+' room'
  dialog.querySelector('.launch').textContent='Continue to '+game
  input.value=''
  input.setCustomValidity('')
@@ -81,20 +82,21 @@ function openRoomDialog(card){
 $('#join').onclick=()=>openRoomDialog($('.chess'))
 $('#join-xo').onclick=()=>openRoomDialog($('.xo'))
 $('#join-heist').onclick=()=>openRoomDialog($('.heist'))
+$('#join-train').onclick=()=>openRoomDialog($('.train'))
 $('.close').onclick=()=>dialog.close()
 input.oninput=()=>input.setCustomValidity('')
 $('form').onsubmit=e=>{
  e.preventDefault()
  const code=input.value.trim().toUpperCase().replace(/[ -]/g,'')
- const heist=roomCard.classList.contains('heist')
- const validCode=heist?/^[A-HJ-NP-Z2-9]{6}$/:/^[A-Z2-9]{6}$/
+ const usesRoom=roomCard.matches('.heist,.train')
+ const validCode=usesRoom?/^[A-HJ-NP-Z2-9]{6}$/:/^[A-Z2-9]{6}$/
  if(!validCode.test(code)){
-  input.setCustomValidity(heist?'Use six letters or digits from 2 to 9, excluding I and O.':'Use six letters or digits from 2 to 9.')
+  input.setCustomValidity(usesRoom?'Use six letters or digits from 2 to 9, excluding I and O.':'Use six letters or digits from 2 to 9.')
   input.reportValidity()
   return
  }
  dialog.close()
- launch(roomCard,roomCard.querySelector('.launch').href+(heist?'?room=':'?join=')+code)
+ launch(roomCard,roomCard.querySelector('.launch').href+(usesRoom?'?room=':'?join=')+code)
 }
 // Each game owns its public results. This view only reads those results.
 for(const game of records){

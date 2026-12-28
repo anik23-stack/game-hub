@@ -8,6 +8,8 @@ The hosted version opens the GitHub Pages games directly. Both games have return
 
 The Clockmaker’s Heist runs on Cloudflare. Its hub card and room shortcut open the hosted game, including when the hub is opened locally. The heist uses a room query parameter and has a return button on every screen.
 
+The Last Train Above the Clouds opens on Cloudflare from both versions of the hub. Use its room shortcut to enter a six-character code or start a solo journey. The welcome and pause menus link back to the hub.
+
 ## Controls
 
 - Select a game or try Surprise me.

@@ -41,24 +41,38 @@ h1{font:normal clamp(56px,min(6.3vw,9.6svh),94px)/1.22 Great,cursive;margin:0;te
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,36px)}
 .heist{--accent:#ffe4a1;--tone:#eab454;--panel:#182745;--rgb:255,203,107}
 .heist h2{font-size:clamp(19px,1.85vw,27px);text-wrap:balance}
-.heist .info{display:flex;flex-direction:column;flex:1}
-.heist .launch{margin-top:auto}
+.train{--accent:#ffcc9e;--tone:#f4865d;--panel:#341c2b;--rgb:252,146,96}
+.train h2{font-size:clamp(19px,1.85vw,27px);text-wrap:balance}
+.train h2 span{display:block;color:var(--accent);font-size:.85em}
+.train .cover{display:block;width:100%;height:100%;object-fit:cover;object-position:52% 48%;transition:transform .8s ease}
+.train .crest{position:absolute;top:8%;left:5%;width:26%;filter:drop-shadow(0 3px 5px #081126);animation:float 4s ease-in-out infinite}
+.train .scene:after{inset:72% 0 0}
+.extras #join-train svg{color:var(--accent,#ffaf78)}
+#games .card,#games .info{display:flex;flex-direction:column}
+#games .info{flex:1}
+#games .launch{margin-top:auto}
+#games .extras{flex-wrap:wrap}
 .clock-hand{transform-origin:260px 141px;animation:tick 12s steps(60) infinite}
 @keyframes tick{to{transform:rotate(360deg)}}
-@media(min-width:951px){
- main:has(#games:not([hidden])){width:min(1160px,92%)}
- #games .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
- #games .card{display:flex;flex-direction:column}
+@media(min-width:1120px){
+ main:has(#games:not([hidden])){width:min(1380px,92%)}
+ #games .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
  #games .info{padding-inline:clamp(16px,1.7vw,26px)}
  #games h2{font-size:clamp(23px,2vw,30px)}
- #games .heist h2{font-size:clamp(18px,1.62vw,24px)}
- #games .trophy{right:5%;width:38px;height:38px}
+ #games :is(.heist,.train) h2{font-size:clamp(18px,1.62vw,24px)}
+ #games .trophy{right:5%;width:36px;height:36px;bottom:128px}
+ #games .card:has(.trophy) p{font-size:13px;gap:5px}
+ #games .card:has(.trophy) p{padding-right:26px}
+}
+@media(min-width:1120px) and (max-width:1280px){
+ #games .info{padding-inline:15px}
+ #games p{font-size:13px;gap:5px}
+ #games .heist p{white-space:nowrap}
 }
 @media(min-width:731px) and (max-width:950px){
- #games .heist{grid-column:1/-1;width:calc((100% - 2.5vw)/2);justify-self:center}
  .extras{flex-wrap:wrap}
 }
-@media(max-width:730px){.heist h2{font-size:clamp(18px,5.45vw,26px)}}
+@media(max-width:730px){:is(.heist,.train) h2{font-size:clamp(18px,5.45vw,26px)}}
 #transition strong{text-align:center;text-wrap:balance;padding:0 14px}
 .xo{--accent:#ff9989;--tone:#ff756c;--panel:#3c213a;--rgb:255,133,127}
 .chess,dialog{--accent:#96f8dc;--tone:#40d8c3;--panel:#103143;--rgb:93,245,211}
@@ -88,6 +102,7 @@ dialog .launch:after{display:none}
  .card:hover{transform:perspective(1100px) translateY(-7px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
  .card:hover:before{opacity:1}
  .card:hover .scene svg{transform:translateY(-3px) scale(1.055)}
+ .train:hover .cover{transform:scale(1.075)}
 }
 .card:hover,.card.chosen,.rank:hover,.rank.selected{border-color:var(--accent);box-shadow:0 12px 46px rgba(var(--rgb),.19)}
 .card.chosen{transform:scale(1.04)}
@@ -159,10 +174,10 @@ dialog input{display:block;background:#0c142b;border:1px solid #fff4;border-radi
  .info{padding:3px 20px 20px}
  p{margin:4px 0 15px;font-size:13px}
  .launch{padding:12px}
- .trophy{bottom:93px}
+ .trophy,#games .trophy{bottom:93px}
  .extras{margin-top:20px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
- .card:hover,.card:hover .scene svg{transform:none}
+ .card:hover,.card:hover .scene svg,.train:hover .cover{transform:none}
 }
